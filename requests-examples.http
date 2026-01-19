@@ -1,0 +1,53 @@
+# примеры API-запросов
+
+@baseUrl = http://localhost:8000/api
+@adminToken = 7c8df01ed5891c548b5956309a6300cdde379010
+@userToken = 8fb843afd6b361193451415f7bf6dd4ae5c39b24
+
+# получение объявлений
+GET {{baseUrl}}/advertisements/
+Content-Type: application/json
+
+###
+
+# создание объявления
+POST {{baseUrl}}/advertisements/
+Content-Type: application/json
+Authorization: Token 7c8df01ed5891c548b5956309a6300cdde379010
+
+{
+  "title": "11Шкаф IKEA",
+  "description": "Срочно"
+}
+
+###
+
+# удаление объявления
+
+DELETE {{baseUrl}}/advertisements/9/
+Content-Type: application/json
+Authorization: Token 8fb843afd6b361193451415f7bf6dd4ae5c39b24
+
+
+###
+
+# попытка поменять объявление
+PATCH {{baseUrl}}/advertisements/1/
+Content-Type: application/json
+Authorization: Token 7c8df01ed5891c548b5956309a6300cdde379010
+
+{
+  "status": "CLOSED"
+}
+
+###
+
+# фильтрация по создателю
+GET {{baseUrl}}/advertisements/?creator=2
+Content-Type: application/json
+
+###
+
+# фильтрация по дате
+GET {{baseUrl}}/advertisements/?created_at_after=2020-10-01
+Content-Type: application/json
